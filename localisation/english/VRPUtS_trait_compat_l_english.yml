@@ -1,0 +1,19 @@
+﻿l_english:
+ # Tiered variants used by VLP-UtS that have no title/description in Stellaris 4.6.2.
+ # Use the vanilla wording in this language instead of replacing trait definitions.
+ leader_trait_collaborator_3: "$leader_trait_collaborator$ III"
+ leader_trait_collaborator_3_desc: "$leader_trait_collaborator_desc$"
+ trait_ruler_champion_of_the_people_2: "$trait_ruler_champion_of_the_people$ II"
+ trait_ruler_champion_of_the_people_2_desc: "$trait_ruler_champion_of_the_people_desc$"
+ leader_trait_gullible_2: "$leader_trait_gullible$ II"
+ leader_trait_gullible_2_desc: "$leader_trait_gullible_desc$"
+ leader_trait_pop_focused_2: "$leader_trait_pop_focused$ II"
+ leader_trait_pop_focused_2_desc: "$leader_trait_pop_focused_desc$"
+ leader_trait_micromanager_2: "$leader_trait_micromanager$ II"
+ leader_trait_micromanager_2_desc: "$leader_trait_micromanager_desc$"
+ leader_trait_slippery_2: "$leader_trait_slippery$ II"
+ leader_trait_slippery_2_desc: "$leader_trait_slippery_desc$"
+ leader_trait_legendary_foe_hammer_2: "$leader_trait_legendary_foe_hammer$ II"
+ leader_trait_legendary_foe_hammer_2_desc: "$leader_trait_legendary_foe_hammer_desc$"
+ leader_trait_legendary_military_knowledge_2: "$leader_trait_legendary_military_knowledge$ II"
+ leader_trait_legendary_military_knowledge_2_desc: "$leader_trait_legendary_military_knowledge_desc$"
