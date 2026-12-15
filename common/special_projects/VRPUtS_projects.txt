@@ -64,8 +64,8 @@ special_project = {
 	event_scope = planet_event
 
 	on_success = {
-		prevprev = { # somehow this refers to the country
-        	country_event = { id = VRPUtS_event.703 }
+		prev = {
+			country_event = { id = VRPUtS_event.703 }
 		}
 	}
 }
