@@ -4,7 +4,7 @@ VRPUtS = {
 		always = no
 	}
 	randomized = no
-	gender = no
+	gender = yes
 	trait = "trait_organic"
 	graphical_culture = ai_01
 	move_pop_sound_effect = "moving_pop_confirmation"
