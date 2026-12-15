@@ -1,0 +1,262 @@
+namespace = VRPUtS_kafu
+
+@kafu_fast_energy = 1200
+@kafu_slow_energy = 400
+@kafu_fast_energy_cost = -1200
+@kafu_slow_energy_cost = -400
+
+# on_colonized has carrier scope (including mobile colonies) in Stellaris 4.6.
+carrier_event = {
+	id = VRPUtS_kafu.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = VRPUtS_kafu_claimed }
+		is_planet_class = pc_nuked
+		exists = owner
+		owner = { VRPUtS_kafu_eligible = yes }
+	}
+
+	immediate = {
+		random = {
+			chance = 40
+			owner = { VRPUtS_kafu_begin = yes }
+		}
+	}
+}
+
+# Remember the original world class before terraforming changes it.
+carrier_event = {
+	id = VRPUtS_kafu.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = VRPUtS_kafu_claimed }
+		is_planet_class = pc_nuked
+		exists = from
+		from = { VRPUtS_kafu_eligible = yes }
+	}
+
+	immediate = {
+		set_carrier_flag = VRPUtS_kafu_tomb_signal
+	}
+}
+
+carrier_event = {
+	id = VRPUtS_kafu.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_carrier_flag = VRPUtS_kafu_tomb_signal
+	}
+
+	immediate = {
+		remove_carrier_flag = VRPUtS_kafu_tomb_signal
+		if = {
+			limit = { exists = from }
+			from = { VRPUtS_kafu_begin = yes }
+		}
+	}
+}
+
+# Fallback in galaxies where the player never encounters a usable Tomb World.
+country_event = {
+	id = VRPUtS_kafu.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		VRPUtS_kafu_eligible = yes
+		NOT = { has_global_flag = VRPUtS_kafu_claimed }
+		years_passed >= 60
+		has_country_flag = sekai_recruited_local
+		any_owned_leader = { has_leader_flag = is_sekai }
+	}
+
+	immediate = {
+		VRPUtS_kafu_begin = yes
+	}
+}
+
+country_event = {
+	id = VRPUtS_kafu.10
+	title = VRPUtS_kafu.10.name
+	desc = VRPUtS_kafu.10.desc
+	picture = GFX_evt_derelict_interior
+	is_triggered_only = yes
+
+	trigger = {
+		VRPUtS_kafu_eligible = yes
+		has_country_flag = VRPUtS_kafu_investigating
+	}
+
+	option = {
+		name = VRPUtS_kafu.10.a
+		allow = {
+			resource_stockpile_compare = {
+				resource = energy
+				value >= @kafu_fast_energy
+			}
+		}
+		add_resource = { energy = @kafu_fast_energy_cost }
+		custom_tooltip = VRPUtS_kafu.10.a.tt
+		hidden_effect = {
+			remove_country_flag = VRPUtS_kafu_investigating
+			set_country_flag = VRPUtS_kafu_meeting_pending
+			country_event = { id = VRPUtS_kafu.20 days = 30 }
+		}
+	}
+
+	option = {
+		name = VRPUtS_kafu.10.b
+		allow = {
+			resource_stockpile_compare = {
+				resource = energy
+				value >= @kafu_slow_energy
+			}
+		}
+		add_resource = { energy = @kafu_slow_energy_cost }
+		custom_tooltip = VRPUtS_kafu.10.b.tt
+		hidden_effect = {
+			remove_country_flag = VRPUtS_kafu_investigating
+			set_country_flag = VRPUtS_kafu_meeting_pending
+			country_event = { id = VRPUtS_kafu.20 days = 180 }
+		}
+	}
+
+	option = {
+		name = VRPUtS_kafu.10.c
+		custom_tooltip = VRPUtS_kafu.10.c.tt
+		hidden_effect = {
+			country_event = { id = VRPUtS_kafu.10 days = 360 }
+		}
+	}
+
+	option = {
+		name = VRPUtS_kafu.10.d
+		hidden_effect = {
+			remove_country_flag = VRPUtS_kafu_investigating
+		}
+	}
+}
+
+country_event = {
+	id = VRPUtS_kafu.20
+	title = VRPUtS_kafu.20.name
+	desc = VRPUtS_kafu.20.desc
+	picture = GFX_leader_recruitment_bg_renowned
+	event_window_type = leader_recruit
+	is_triggered_only = yes
+
+	trigger = {
+		VRPUtS_kafu_eligible = yes
+		has_country_flag = VRPUtS_kafu_meeting_pending
+	}
+
+	immediate = {
+		remove_country_flag = VRPUtS_kafu_meeting_pending
+		# Stock 4.6.2 (9281) base-game portrait. No art or sound files distributed.
+		ethic_leader_creator = {
+			SPECIES_CLASS = HUM
+			LEADER_PORTRAIT = human_female_01
+			CLASS = official
+			TIER = leader_tier_legendary
+			NAME = VRPUtS_NAME_kafu
+			LEVEL = 6
+			GENDER = female
+			IMMORTAL = yes
+			ETHIC = pacifist
+			DESC = VRPUtS_kafu_leader_desc
+			CATCH_PHRASE = VRPUtS_kafu_leader_catch_phrase
+		}
+		event_target:ethic_leader = {
+			save_event_target_as = VRPUtS_kafu_candidate
+			add_trait = {
+				trait = subclass_official_delegate
+				consume_selection = yes
+			}
+			add_trait = {
+				trait = leader_trait_resolution_category_galacticstudies_focus_2
+				consume_selection = yes
+			}
+			add_trait = {
+				trait = leader_trait_resolution_category_greatergood_focus
+				consume_selection = yes
+			}
+			add_trait = {
+				trait = leader_trait_adaptable
+				consume_selection = yes
+			}
+		}
+	}
+
+	picture_event_data = {
+		portrait = event_target:ethic_leader
+		room = ethic_spaceship_room
+	}
+
+	option = {
+		name = VRPUtS_kafu.20.a
+		response_text = VRPUtS_kafu.20.a.response
+		is_dialog_only = yes
+	}
+
+	option = {
+		name = VRPUtS_kafu.20.b
+		response_text = VRPUtS_kafu.20.b.response
+		is_dialog_only = yes
+	}
+
+	option = {
+		name = DISMISS
+		tag = dismiss_leader
+		hidden_effect = {
+			event_target:VRPUtS_kafu_candidate = {
+				kill_leader = { show_notification = no }
+			}
+		}
+	}
+
+	option = {
+		name = HIRE
+		tag = hire_leader
+		hidden_effect = {
+			if = {
+				limit = { is_variable_set = paragon_memory_vault }
+				change_variable = { which = paragon_memory_vault value = 1 }
+			}
+			VRPUtS_kafu_hire = yes
+			set_country_flag = VRPUtS_kafu_recruited
+			country_event = { id = VRPUtS_kafu.30 days = 1 }
+		}
+	}
+}
+
+# Called once on hire and yearly thereafter, for either recruitment order.
+country_event = {
+	id = VRPUtS_kafu.30
+	title = VRPUtS_kafu.30.name
+	desc = VRPUtS_kafu.30.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	trigger = {
+		VRPUtS_kafu_eligible = yes
+		has_country_flag = VRPUtS_kafu_recruited
+		has_country_flag = sekai_recruited_local
+		NOT = { has_country_flag = VRPUtS_kafu_reunited }
+		any_owned_leader = { has_leader_flag = VRPUtS_kafu_hired_leader }
+		any_owned_leader = { has_leader_flag = is_sekai }
+	}
+
+	immediate = {
+		set_country_flag = VRPUtS_kafu_reunited
+	}
+
+	option = {
+		name = VRPUtS_kafu.30.a
+	}
+}

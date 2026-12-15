@@ -1,0 +1,19 @@
+# Vanilla dispatch only; no polling outside the existing yearly country pulse.
+on_colonized = {
+	events = { VRPUtS_kafu.1 }
+}
+
+on_terraforming_begun = {
+	events = { VRPUtS_kafu.2 }
+}
+
+on_terraforming_complete = {
+	events = { VRPUtS_kafu.3 }
+}
+
+on_yearly_pulse_country = {
+	events = {
+		VRPUtS_kafu.4
+		VRPUtS_kafu.30
+	}
+}
