@@ -1,0 +1,32 @@
+# All entry points call the same country effect. Claim the encounter before
+# opening the UI, so coincident entry points cannot queue two candidates.
+VRPUtS_kafu_begin = {
+	if = {
+		limit = {
+			VRPUtS_kafu_eligible = yes
+			NOT = { has_global_flag = VRPUtS_kafu_claimed }
+		}
+		set_global_flag = VRPUtS_kafu_claimed
+		set_country_flag = VRPUtS_kafu_investigating
+		country_event = { id = VRPUtS_kafu.10 }
+	}
+}
+
+# Mark the actual hired leader, not the temporary recruitment-window leader.
+# Stock ethic_leader_hire_effect similarly tags last_created_leader directly
+# after clone_leader, but also reduces the unrelated renowned-paragon chance.
+VRPUtS_kafu_hire = {
+	clone_leader = {
+		target = event_target:VRPUtS_kafu_candidate
+		skip_background_generation = yes
+		tier = leader_tier_legendary
+	}
+	last_created_leader = {
+		set_leader_flag = VRPUtS_kafu_hired_leader
+		save_event_target_as = VRPUtS_kafu_hire_target
+	}
+	hire_event_leader_message = { LEADER = VRPUtS_kafu_hire_target }
+	event_target:VRPUtS_kafu_hire_target = {
+		leader_event = { id = focus.46 }
+	}
+}

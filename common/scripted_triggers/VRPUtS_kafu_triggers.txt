@@ -1,0 +1,8 @@
+# Paragons already required by the mod; compatible with regular player empires
+# regardless of their governing ethics.
+VRPUtS_kafu_eligible = {
+	has_paragon_dlc = yes
+	is_country_type = default
+	is_ai = no
+	is_gestalt = no
+}
