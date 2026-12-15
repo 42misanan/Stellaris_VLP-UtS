@@ -218,7 +218,6 @@ country_event = {
 
     picture = GFX_leader_recruitment_bg_renowned
 	event_window_type = leader_recruit
-	notification_event_icon = GFX_message_leader_recruitment_stplus_yukari
 
 	immediate = {
 		ethic_leader_creator = {
@@ -325,7 +324,6 @@ country_event = {
 
     picture = GFX_leader_recruitment_bg_renowned
 	event_window_type = leader_recruit
-	notification_event_icon = GFX_message_leader_recruitment_stplus_yukari
 
 	immediate = {
 		ethic_leader_creator = {
@@ -432,7 +430,6 @@ country_event = {
 
     picture = GFX_leader_recruitment_bg_renowned
 	event_window_type = leader_recruit
-	notification_event_icon = GFX_message_leader_recruitment_stplus_yukari
 
 	immediate = {
 		ethic_leader_creator = {
