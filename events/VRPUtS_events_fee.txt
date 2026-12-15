@@ -257,6 +257,7 @@ country_event = {
 			LEVEL = 7
 			GENDER = indeterminable
 			IMMORTAL = yes
+			HIDEAGE = no
 			ETHIC = egalitarian
 			DESC = VRPUtS_fee_leader_desc
 			CATCH_PHRASE = VRPUtS_fee_leader_catch_phrase
