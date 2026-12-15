@@ -18,7 +18,6 @@ shion_initializer = {
 		init_effect = {
 			prevent_anomaly = yes
 		}
-        set_star_flag = shion_system # to notify Shion event exists
 	}
 
 	planet = {
