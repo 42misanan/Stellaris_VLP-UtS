@@ -317,7 +317,7 @@ country_event = { #最後の砦のその先で
 ########## 九十九シオン - 戦略家
 country_event = {
 	id = VRPUtS_event.721
-	title = "VRPUtS_event.721"
+	title = "VRPUtS_event.721.name"
 	desc = "VRPUtS_event.721.desc"
 	show_sound = event_ai_started
 	location = fromfromfrom
